@@ -85,6 +85,7 @@ class FakeApi:
     def __init__(self):
         self.subscriptions = {}
         self.charges = {}
+        self.events = []
         self.calls = []
         self.fail_next = 0
 
@@ -102,6 +103,14 @@ class FakeApi:
         self.calls.append(("retrieve_charge", charge_id))
         self._maybe_fail()
         return self.charges[charge_id]
+
+    def retrieve_event(self, event_id):
+        self.calls.append(("retrieve_event", event_id))
+        return next(e for e in self.events if e["id"] == event_id)
+
+    def list_events(self, types, created_gte):
+        self.calls.append(("list_events", tuple(types), created_gte))
+        return iter([e for e in self.events if e["type"] in types and e["created"] >= created_gte])
 
     def create_checkout_session(self, params, idempotency_key=None):
         self.calls.append(("create_checkout_session", params, idempotency_key))
