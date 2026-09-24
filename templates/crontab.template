@@ -1,0 +1,17 @@
+# kita-stripe on a plain cron box. Copy into `crontab -e` and fill the placeholders.
+#
+# {{APP_DIR}}   the product checkout that has kita-stripe installed in {{APP_DIR}}/.venv
+# {{ENV_FILE}}  a 0600 env file with STRIPE_SECRET_KEY, DATABASE_URL, KITA_DB_SCHEMA, KITA_STRIPE_PLANS
+# {{ALERT_TO}}  where cron mails non-zero exits (MAILTO)
+#
+# No public HTTP endpoint needed: reconcile pulls the six subscribed event
+# types from the Stripe API and runs them through the same idempotent handler.
+# Latency is the cron interval. Stripe keeps events for 30 days.
+MAILTO={{ALERT_TO}}
+
+# Every 5 minutes: apply any event from the last 2 hours not yet completed.
+*/5 * * * * cd {{APP_DIR}} && set -a && . {{ENV_FILE}} && set +a && .venv/bin/python -m kita_stripe reconcile --since 2h >> /var/log/kita-stripe.log 2>&1 || echo "kita-stripe reconcile failed; see /var/log/kita-stripe.log"
+
+# If you DO run the webhook endpoint too, keep a daily audit instead: it exits 1
+# (and cron mails you) when Stripe has an event your database never completed.
+# 15 6 * * * cd {{APP_DIR}} && set -a && . {{ENV_FILE}} && set +a && .venv/bin/python -m kita_stripe reconcile --since 3d --dry-run
