@@ -1,0 +1,5 @@
+# PINNED ON PURPOSE. stripe-python 15.x changed StripeObject so it no longer
+# subclasses dict; an unpinned rebuild broke Profitelligence's webhooks for
+# 11 days (2026-08). Bump deliberately, run the tests, then deploy.
+stripe==15.6.1
+psycopg[binary]>=3.2,<4
