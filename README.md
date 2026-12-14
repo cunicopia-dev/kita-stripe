@@ -341,3 +341,10 @@ the rest.
 - Not in-app purchases. Apple and Google stayed in Profitelligence.
 - Not the entitlement model. `is_paying()` answers yes or no, and
   `get_subscription()` gives the plan. Map plans to features in the product.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+If you build on kita-stripe, keep the NOTICE with your copy.
+
+kita-stripe is part of [kita](https://github.com/cunicopia-dev/kita), a kit of small parts for building micro-SaaS.

@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Stripe payments for micro-SaaS: Payment Links first, idempotent webhooks, subscription state in Postgres."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "UNLICENSED" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "kita" }]
 # stripe is pinned exactly on purpose. See requirements.txt and kita_stripe/sdk.py.
 dependencies = ["stripe==15.6.1", "psycopg[binary]>=3.2,<4"]
